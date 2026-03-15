@@ -1,0 +1,190 @@
+Tässä koko koodi — kopioi kaikki:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Product Mirror</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4Q2TC24LKP"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4Q2TC24LKP');
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; background: #F4F2ED; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+.mirror-content { width: 100%; max-width: 580px; }
+.screen { animation: screenIn 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes screenIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.intro-eyebrow { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #999; margin-bottom: 0.4rem; }
+.intro-for { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-style: italic; color: #aaa; margin-bottom: 3rem; }
+.intro-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 300; line-height: 1.1; color: #1a1a16; margin-bottom: 2.5rem; }
+.intro-title em { font-style: italic; color: #6b6b5a; }
+.intro-body { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: #555; margin-bottom: 1.25rem; font-weight: 300; }
+.intro-invite { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: #444; line-height: 1.6; margin-bottom: 1.25rem; }
+.intro-note { font-family: 'DM Sans', sans-serif; font-size: 12px; color: #bbb; margin-bottom: 3rem; }
+.btn-start { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; background: #1a1a16; color: #F4F2ED; border: none; padding: 16px 40px; cursor: pointer; transition: all 0.3s; width: 100%; }
+.btn-start:hover { background: #2d2d28; }
+.q-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+.q-progress-bar { flex: 1; height: 1px; background: #e0ddd6; position: relative; }
+.q-progress-fill { position: absolute; top: 0; left: 0; height: 100%; background: #1a1a16; transition: width 0.5s cubic-bezier(0.16,1,0.3,1); }
+.q-counter { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: #bbb; }
+.q-text-wrap { min-height: 120px; margin-bottom: 2.5rem; }
+.q-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 4vw, 1.85rem); font-weight: 300; line-height: 1.45; color: #1a1a16; }
+.q-word { display: inline; opacity: 0; animation: wordIn 0.3s forwards; }
+@keyframes wordIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.q-options { display: flex; flex-direction: column; gap: 8px; opacity: 0; transition: opacity 0.5s; }
+.q-options.visible { opacity: 1; }
+.q-option { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.6; color: #444; font-weight: 300; background: rgba(255,255,255,0.7); border: 1px solid #e0ddd6; padding: 16px 20px; cursor: pointer; transition: all 0.2s; text-align: left; }
+.q-option:hover { background: #fff; border-color: #1a1a16; color: #1a1a16; transform: translateX(4px); }
+.q-hint { font-family: 'DM Sans', sans-serif; font-size: 11px; color: #bbb; margin-top: 1.5rem; font-style: italic; text-align: center; }
+.reveal-screen { text-align: center; }
+.reveal-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #aaa; margin-bottom: 1.5rem; }
+.reveal-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 300; line-height: 1; color: #1a1a16; margin-bottom: 0.5rem; letter-spacing: -0.02em; animation: nameReveal 1.2s cubic-bezier(0.16,1,0.3,1) 0.2s both; }
+@keyframes nameReveal { from { opacity: 0; filter: blur(12px); transform: translateY(8px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+.reveal-secondary { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #999; margin-bottom: 2.5rem; animation: fadeUp 0.8s ease 0.9s both; }
+.reveal-divider { width: 40px; height: 1px; background: #ccc; margin: 0 auto 2rem; animation: fadeUp 0.6s ease 1.1s both; }
+.reveal-desc { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 3vw, 1.25rem); font-weight: 300; line-height: 1.75; color: #444; margin-bottom: 3rem; text-align: left; font-style: italic; animation: fadeUp 0.8s ease 1.2s both; }
+.btn-continue { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: #1a1a16; border: 1px solid #ccc; padding: 14px 32px; cursor: pointer; transition: all 0.3s; animation: fadeUp 0.8s ease 1.4s both; }
+.btn-continue:hover { border-color: #1a1a16; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.result-section { margin-bottom: 2.5rem; }
+.result-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #aaa; margin-bottom: 0.5rem; }
+.result-sublabel { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #888; line-height: 1.6; margin-bottom: 1.5rem; font-weight: 300; }
+.cap-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.cap-name { font-family: 'DM Sans', sans-serif; font-size: 12px; color: #555; width: 210px; flex-shrink: 0; font-weight: 300; }
+.cap-tiles { display: flex; gap: 3px; align-items: center; }
+.cap-tile { width: 22px; height: 4px; background: #e0ddd6; }
+.cap-tile.filled { background: #1a1a16; }
+.cap-score-label { font-family: 'DM Sans', sans-serif; font-size: 10px; color: #bbb; margin-left: 8px; }
+.growth-intro { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2.5vw, 1.15rem); font-weight: 300; line-height: 1.7; color: #555; font-style: italic; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; background: rgba(255,255,255,0.6); border-left: 2px solid #ccc; }
+.growth-q { font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2.5vw, 1.15rem); font-weight: 300; line-height: 1.7; color: #1a1a16; font-style: italic; padding: 16px 20px; background: rgba(255,255,255,0.6); border-left: 2px solid #1a1a16; margin-bottom: 8px; }
+.share-block { background: #1a1a16; color: #F4F2ED; padding: 2rem; margin-bottom: 1rem; }
+.share-block-label { font-family: 'DM Sans', sans-serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #555; margin-bottom: 1rem; }
+.share-block-name { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1; margin-bottom: 0.25rem; }
+.share-block-sub { font-family: 'DM Sans', sans-serif; font-size: 12px; color: #555; margin-bottom: 1rem; }
+.share-block-cap { font-family: 'DM Sans', sans-serif; font-size: 11px; color: #555; }
+.share-block-cap span { color: #aaa; }
+.feedback-section { margin-bottom: 2.5rem; }
+.feedback-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #aaa; margin-bottom: 0.5rem; }
+.feedback-sublabel { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #888; line-height: 1.6; margin-bottom: 1.25rem; font-weight: 300; }
+.btn-feedback { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: #1a1a16; border: 1px solid #ccc; padding: 14px 32px; cursor: pointer; transition: all 0.3s; width: 100%; }
+.btn-feedback:hover { border-color: #1a1a16; }
+.btn-restart { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; background: transparent; color: #999; border: 1px solid #ddd; padding: 12px 24px; cursor: pointer; transition: all 0.3s; width: 100%; }
+.btn-restart:hover { color: #1a1a16; border-color: #1a1a16; }
+.divider { border: none; border-top: 1px solid #e8e5de; margin: 2rem 0; }
+</style>
+</head>
+<body>
+<div class="mirror-content">
+  <div id="app"></div>
+</div>
+<script>
+const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScryi66ZSZuc59e5LZhdOgPrvnrM3jB4EBOKBSQgU2tYm-b2Q/viewform';
+const QUESTIONS = [
+  { text:"It's Monday morning. Your calendar is full and your roadmap is behind. A colleague messages you about an AI workflow that could change how your team works. What happens next?", options:[
+    {text:"I open it, scan quickly, and add it to my 'look at later' list. No time right now.", arch:"Observer", cap:"Systems & Workflow Thinking", cap2:"Problem Framing"},
+    {text:"I feel a small knot in my stomach. Another thing I should probably know about. I close it and get back to my tasks.", arch:"Hesitant", cap:"AI-native Product Thinking", cap2:null},
+    {text:"I forward it to three people immediately and suggest we explore it together.", arch:"Catalyst", cap:"Rapid Learning", cap2:"Systems & Workflow Thinking"},
+    {text:"I read it carefully, think about where it could fit in our work, and block 30 minutes to try it this week.", arch:"Trailblazer", cap:"AI-native Product Thinking", cap2:"Systems & Workflow Thinking"}
+  ]},
+  { text:"Your company announces that all teams should start exploring AI in their workflows. No guidance, no playbook — just \"start exploring.\" How do you feel?", options:[
+    {text:"Relieved. Finally someone said it out loud. I already have ideas where to start.", arch:"Trailblazer", cap:"Strategic Judgement", cap2:"Problem Framing"},
+    {text:"Frustrated. This is too vague. I need clearer direction before I can do anything useful.", arch:"Observer", cap:"Strategic Judgement", cap2:"Systems & Workflow Thinking"},
+    {text:"Excited but scattered. Ten ideas immediately — not sure which one to chase first.", arch:"Catalyst", cap:"Rapid Learning", cap2:"AI-native Product Thinking"},
+    {text:"Quietly anxious. I'm not sure I know enough to do this well.", arch:"Hesitant", cap:"AI-native Product Thinking", cap2:null}
+  ]},
+  { text:"You're in a product review meeting. A junior team member shows how they used AI to analyze customer interviews in 20 minutes — something that usually takes days. The room goes quiet. What's going through your mind?", options:[
+    {text:"Impressive, but I wonder about the quality. I'd need to validate this properly before trusting it.", arch:"Operator", cap:"Strategic Judgement", cap2:"Customer Understanding at Scale"},
+    {text:"I should be doing this. Why aren't I doing this?", arch:"Hesitant", cap:"AI-native Product Thinking", cap2:null},
+    {text:"This is exactly the kind of thing we should be scaling across the team. Let's talk after the meeting.", arch:"Catalyst", cap:"Systems & Workflow Thinking", cap2:"Rapid Learning"},
+    {text:"I already do something similar — but I'm curious how their approach differs from mine.", arch:"Trailblazer", cap:"Rapid Learning", cap2:"AI-native Product Thinking"}
+  ]},
+  { text:"A close colleague tells you they've restructured their entire product discovery process around AI. They seem genuinely excited. Your honest first reaction?", options:[
+    {text:"Curious. I ask them to walk me through it — I want to understand what changed and why.", arch:"Trailblazer", cap:"Problem Framing", cap2:"Customer Understanding at Scale"},
+    {text:"Skeptical. Restructuring everything sounds risky. I'd want to see results before changing what works.", arch:"Operator", cap:"Strategic Judgement", cap2:"Problem Framing"},
+    {text:"Inspired but overwhelmed. I want to do the same but don't know where to begin.", arch:"Hesitant", cap:"AI-native Product Thinking", cap2:null},
+    {text:"Energized. I immediately start thinking about how I could do something similar — or better.", arch:"Early Adopter", cap:"Rapid Learning", cap2:"AI-native Product Thinking"}
+  ]},
+  { text:"You're preparing for a customer discovery session. You have two hours to get ready. What does your preparation look like?", options:[
+    {text:"I review previous interview notes and use AI to find patterns I might have missed.", arch:"Trailblazer", cap:"Customer Understanding at Scale", cap2:"AI-native Product Thinking"},
+    {text:"I go through my standard interview guide and make sure my questions are solid.", arch:"Operator", cap:"Customer Understanding at Scale", cap2:"Problem Framing"},
+    {text:"I quickly browse some competitor reviews online and trust my instincts in the room.", arch:"Early Adopter", cap:"Rapid Learning", cap2:"AI-native Product Thinking"},
+    {text:"I'm not sure I'm preparing the right way — I spend most of the time second-guessing my approach.", arch:"Hesitant", cap:"Problem Framing", cap2:null}
+  ]},
+  { text:"Your team is struggling to understand why users are churning. You have data but no clear answer. How do you approach it?", options:[
+    {text:"I dig into the data myself and look for patterns — I want to understand the system before drawing conclusions.", arch:"Operator", cap:"Systems & Workflow Thinking", cap2:"Problem Framing"},
+    {text:"I suggest we talk to users immediately — data only tells part of the story.", arch:"Trailblazer", cap:"Customer Understanding at Scale", cap2:"Problem Framing"},
+    {text:"I bring the problem to the team and suggest we run a quick experiment to test our assumptions.", arch:"Catalyst", cap:"Rapid Learning", cap2:"Problem Framing"},
+    {text:"I pull the data into an AI tool and explore it from multiple angles before deciding next steps.", arch:"Early Adopter", cap:"AI-native Product Thinking", cap2:"Rapid Learning"}
+  ]},
+  { text:"You have a new product idea that feels exciting. Before bringing it to the team, what do you do?", options:[
+    {text:"I stress-test my own assumptions — what would need to be true for this to work?", arch:"Trailblazer", cap:"Problem Framing", cap2:"Strategic Judgement"},
+    {text:"I sketch out the full vision first — I want to be able to paint the picture clearly.", arch:"Operator", cap:"Strategic Judgement", cap2:"Systems & Workflow Thinking"},
+    {text:"I immediately start looking for tools or frameworks that could help validate it faster.", arch:"Early Adopter", cap:"AI-native Product Thinking", cap2:"Rapid Learning"},
+    {text:"I sit with it for a while. I want to make sure I believe in it before I put it out there.", arch:"Observer", cap:"Strategic Judgement", cap2:"Problem Framing"}
+  ]},
+  { text:"You read a long thread on LinkedIn where a PM claims to have automated 80% of their work using AI agents. How do you respond?", options:[
+    {text:"Fascinating — I save it and spend the evening trying to understand how they did it.", arch:"Early Adopter", cap:"AI-native Product Thinking", cap2:"Rapid Learning"},
+    {text:"Interesting but skeptical — I'd want to see real results before believing the claim.", arch:"Operator", cap:"Strategic Judgement", cap2:"AI-native Product Thinking"},
+    {text:"Immediately inspired — I start thinking about what I could automate in my own work.", arch:"Catalyst", cap:"Systems & Workflow Thinking", cap2:"AI-native Product Thinking"},
+    {text:"A familiar knot in my stomach — everyone seems so far ahead. I close the tab.", arch:"Hesitant", cap:"AI-native Product Thinking", cap2:null}
+  ]},
+  { text:"Your roadmap is full. A team member suggests dropping a feature to make room for an AI-powered experiment. How do you react?", options:[
+    {text:"I'm open to it — but I want to understand what we'd learn from the experiment before deciding.", arch:"Trailblazer", cap:"Problem Framing", cap2:"Strategic Judgement"},
+    {text:"I'm hesitant. The roadmap exists for a reason. I'd need strong justification to change it.", arch:"Operator", cap:"Strategic Judgement", cap2:"Systems & Workflow Thinking"},
+    {text:"I love it. Let's make room — we need to be experimenting more anyway.", arch:"Catalyst", cap:"Rapid Learning", cap2:"AI-native Product Thinking"},
+    {text:"I'm intrigued but unsure. I'd want someone else to validate the idea before committing.", arch:"Observer", cap:"Systems & Workflow Thinking", cap2:"Strategic Judgement"}
+  ]},
+  { text:"You're in a strategy session about your product's direction for the next 12 months. AI is changing your market fast. How do you contribute?", options:[
+    {text:"I push the team to think about how AI changes not just our product but the whole problem we're solving.", arch:"Trailblazer", cap:"Systems & Workflow Thinking", cap2:"Strategic Judgement"},
+    {text:"I focus on what we know works and make sure we don't lose sight of our core customers.", arch:"Operator", cap:"Customer Understanding at Scale", cap2:"Strategic Judgement"},
+    {text:"I bring three new AI-driven opportunity areas I've been researching and suggest we explore them.", arch:"Early Adopter", cap:"AI-native Product Thinking", cap2:"Rapid Learning"},
+    {text:"I listen carefully — I want to understand the full picture before I say anything.", arch:"Observer", cap:"Strategic Judgement", cap2:"Systems & Workflow Thinking"}
+  ]},
+  { text:"A product decision you made three months ago isn't working as expected. New AI tools could help you understand why. What's your move?", options:[
+    {text:"I use AI to analyze the data and look for patterns — I want to understand what I missed.", arch:"Early Adopter", cap:"AI-native Product Thinking", cap2:"Rapid Learning"},
+    {text:"I go back to customers first — I want to hear it from them directly.", arch:"Trailblazer", cap:"Customer Understanding at Scale", cap2:"Problem Framing"},
+    {text:"I call a team retrospective — this is a learning opportunity for everyone.", arch:"Catalyst", cap:"Rapid Learning", cap2:"Systems & Workflow Thinking"},
+    {text:"I review my original reasoning carefully before jumping to conclusions or new tools.", arch:"Operator", cap:"Problem Framing", cap2:"Strategic Judgement"}
+  ]},
+  { text:"It's the end of the year. You're reflecting on how your product work has changed over the last 12 months. What do you notice?", options:[
+    {text:"I've tried a lot of new things — some stuck, most didn't. But I kept moving.", arch:"Early Adopter", cap:"Rapid Learning", cap2:"AI-native Product Thinking"},
+    {text:"Honestly, not much has changed. The work got done, but I'm not sure I've grown.", arch:"Operator", cap:"Strategic Judgement", cap2:"Systems & Workflow Thinking"},
+    {text:"I've built new ways of working that I now share with others — and I can see the impact.", arch:"Trailblazer", cap:"Systems & Workflow Thinking", cap2:"Rapid Learning"},
+    {text:"I've learned a lot — but I'm still figuring out how to turn that knowledge into action.", arch:"Observer", cap:"Problem Framing", cap2:"Customer Understanding at Scale"}
+  ]}
+];
+const ARCHETYPES = {
+  Trailblazer:{desc:"You understand the AI era as a big picture — not just tools, but the way product work, decision-making and customer relationships are changing structurally. You put that understanding into practice quickly, changing your own ways of working concretely. You know how to assess what's worth pursuing right now and what's wiser to wait on. You share the methods and tools you develop with others. You trust your own ability to navigate uncertainty even without a map.",questions:["You're already ahead — but what does that mean for those who aren't, and what are you doing about it?"]},
+  Observer:{desc:"You follow the AI era closely — reading, listening, discussing. You may already use chat-based AI naturally in everyday life. But the deeper shift — integrating AI into the core of product work and decision-making — still feels unclear. There are so many tools it's hard to know where to start. You may be waiting for leadership to say how it should be done. Understanding exists — but it hasn't turned into action yet. The picture won't get clearer without trying.",questions:["How long have you been waiting for the picture to get clearer — and has it?","If guidance never comes from above — what does that mean for you?","What would be small enough to try without anyone's permission — this week?"]},
+  Operator:{desc:"You get things done. The roadmap moves, the team delivers, results are measurable. You're good at the job by traditional standards — and you know it. AI doesn't feel like a priority because there's already plenty to do. Maybe you tried it once, but the benefits felt small. Change feels more like hype than a real shift. You keep doing what has always worked. For now.",questions:["If your competitors start making product decisions ten times faster than you — what does that mean for you in a year?","When you tried AI and the benefits felt small — did you judge it too quickly, or are you giving it a real chance?","What is the one thing in your product work that takes the longest — and what would you do with the time you'd save if it took five minutes?"]},
+  "Early Adopter":{desc:"You're active and enthusiastic — picking up new tools, experimenting with AI-assisted ways of working, talking about change with energy. You move quickly from one tool to the next, and learning paths often stay unfinished. The result is broad but shallow understanding. The bigger picture of how AI changes the logic of product work hasn't quite formed yet. You may feel like you're at the center of change — while still on its surface.",questions:["How many AI tools have you tried in the last six months — and how many have you actually learned to use well?","Think about the last important product decision you made — how was AI involved, if at all?","What would you learn if you stayed with one tool for a month instead of trying the next new thing?"]},
+  Catalyst:{desc:"You're the team's energy source. You jump into change headfirst, inspire others and launch experiments enthusiastically. You find it hard to say no to an interesting idea and expect others to move fast too. Experiments are plentiful but remain isolated — they never start generating value because the next thing comes along before the last one is finished. Focus is missing and a vision for where things are heading is often unclear.",questions:["How many of your AI experiments from the last six months have become a permanent part of how you work?","What do your team members really think about the pace at which you drive things forward?","If you look at all your current experiments — what common goal do they serve?"]},
+  Hesitant:{desc:"You know you should prioritize learning about AI and new ways of working — but somehow it never happens. Work keeps you busy, and busy is a convenient excuse. It's easier to stay in your comfort zone than to step into territory that feels unfamiliar. There may also be a quiet doubt in the background — can I really learn this? Am I still relevant? The more experience you have, the higher that threshold can feel.",questions:["If you only had six months to stay relevant — what would you do tomorrow?","Looking at last month — how many hours did you actually spend learning about AI? What does that number tell you?","You've learned hard things before. What helped then — and why couldn't that work now?"]}
+};
+const CAPABILITIES = ["Problem Framing","Customer Understanding at Scale","Strategic Judgement","AI-native Product Thinking","Rapid Learning","Systems & Workflow Thinking"];
+const CAP_DESCRIPTIONS = {"Problem Framing":"Defining the right problem before solving it","Customer Understanding at Scale":"Understanding customers deeply and broadly","Strategic Judgement":"Making good decisions fast, even under uncertainty","AI-native Product Thinking":"Knowing what to build — and what not to — with AI","Rapid Learning":"Experimenting quickly and turning lessons into action","Systems & Workflow Thinking":"Seeing how work and systems change as a whole"};
+let state = {screen:'intro',current:0,answers:[],archScores:{},capScores:{}};
+function initScores(){state.archScores={Trailblazer:0,Observer:0,Operator:0,"Early Adopter":0,Catalyst:0,Hesitant:0};state.capScores={};CAPABILITIES.forEach(c=>state.capScores[c]=0);}
+function trackEvent(name,params){if(typeof gtag!=='undefined')gtag('event',name,params||{});}
+function selectOption(i){const opt=QUESTIONS[state.current].options[i];state.archScores[opt.arch]+=2;state.capScores[opt.cap]+=2;if(opt.cap2)state.capScores[opt.cap2]+=1;state.answers.push(i);if(state.current<QUESTIONS.length-1){state.current++;render();}else{state.screen='reveal';const[primary]=getTopArchetypes();trackEvent('mirror_completed',{archetype:primary});render();}}
+function getTopArchetypes(){return Object.entries(state.archScores).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>e[0]);}
+function getCapTiles(cap){const score=state.capScores[cap];return Math.max(1,Math.min(4,Math.ceil((score/28)*4)));}
+function animateQuestion(text){const wrap=document.querySelector('.q-text');if(!wrap)return;wrap.innerHTML='';const words=text.split(' ');words.forEach((word,i)=>{const span=document.createElement('span');span.className='q-word';span.style.animationDelay=`${i*0.06}s`;span.textContent=word+' ';wrap.appendChild(span);});setTimeout(()=>{const opts=document.querySelector('.q-options');if(opts)opts.classList.add('visible');},words.length*60+200);}
+function render(){const app=document.getElementById('app');if(state.screen==='intro'){app.innerHTML=`<div class="screen"><div class="intro-eyebrow">AI Product Mirror</div><div class="intro-for">For product people</div><h1 class="intro-title">Your product work<br>is changing.<br><em>But are you?</em></h1><p class="intro-body">Most tools tell you where to go next. This one just shows you where you are.</p><p class="intro-body">Product work is changing faster than most of us are ready to admit. This is a space to be honest about that.</p><p class="intro-invite">Not a test. Not a score. Just you, for three minutes, looking honestly at how you actually work.</p><p class="intro-body">Step in with an open mind. The mirror doesn't judge.</p><p class="intro-note">Takes about 3 minutes · Anonymous · Free</p><button class="btn-start" onclick="startMirror()">Step in →</button></div>`;}else if(state.screen==='question'){const q=QUESTIONS[state.current];const pct=(state.current/QUESTIONS.length*100).toFixed(0);const opts=q.options.map((o,i)=>`<button class="q-option" onclick="selectOption(${i})">${o.text}</button>`).join('');app.innerHTML=`<div class="screen"><div class="q-meta"><div class="q-progress-bar"><div class="q-progress-fill" style="width:${pct}%"></div></div><div class="q-counter">${state.current+1} / ${QUESTIONS.length}</div></div><div class="q-text-wrap"><div class="q-text"></div></div><div class="q-options">${opts}</div><p class="q-hint">Choose what feels most like you.</p></div>`;setTimeout(()=>animateQuestion(q.text),50);}else if(state.screen==='reveal'){const[primary,secondary]=getTopArchetypes();const arch=ARCHETYPES[primary];app.innerHTML=`<div class="screen reveal-screen"><div class="reveal-label">Your mirror</div><div class="reveal-name">${primary}</div><div class="reveal-secondary">with elements of ${secondary}</div><div class="reveal-divider"></div><div class="reveal-desc">${arch.desc}</div><button class="btn-continue" onclick="showResult()">See your capability map →</button></div>`;}else if(state.screen==='result'){const[primary,secondary]=getTopArchetypes();const arch=ARCHETYPES[primary];const capRows=CAPABILITIES.map(cap=>{const tiles=getCapTiles(cap);const tileHTML=[1,2,3,4].map(t=>`<div class="cap-tile ${t<=tiles?'filled':''}"></div>`).join('');const labels=['Emerging','Developing','Strong','Leading'];return`<div class="cap-row"><div class="cap-name">${cap}<br><span style="font-size:10px;color:#bbb;font-weight:300">${CAP_DESCRIPTIONS[cap]}</span></div><div style="display:flex;flex-direction:column;gap:4px"><div class="cap-tiles">${tileHTML}</div><div class="cap-score-label">${labels[tiles-1]}</div></div></div>`;}).join('');const growthHTML=arch.questions.map(q=>`<div class="growth-q">${q}</div>`).join('');const strongest=Object.entries(state.capScores).sort((a,b)=>b[1]-a[1])[0][0];app.innerHTML=`<div class="screen"><div class="result-section"><div class="result-label">Capability map</div><div class="result-sublabel">Six capabilities that matter most in the age of AI. This reflects where your focus and energy currently lives — not a score, but a shape.</div><div>${capRows}</div></div><div class="divider"></div><div class="result-section"><div class="result-label">Share your result</div><div class="share-block"><div class="share-block-label">AI Product Mirror</div><div class="share-block-name">${primary}</div><div class="share-block-sub">with elements of ${secondary}</div><div class="share-block-cap">Strongest capability: <span>${strongest}</span></div></div></div><div class="divider"></div><div class="result-section"><div class="result-label">Questions to sit with</div><div class="growth-intro">The mirror doesn't give answers — it opens questions. These are worth returning to, alone or with your team. There's no right answer. Just honest reflection.</div>${growthHTML}</div><div class="divider"></div><div class="feedback-section"><div class="feedback-label">Help improve the mirror</div><div class="feedback-sublabel">Did your result feel accurate? Your feedback is anonymous and takes less than a minute.</div><button class="btn-feedback" onclick="window.open('${FEEDBACK_URL}','_blank')">Give feedback →</button></div><div class="divider"></div><button class="btn-restart" onclick="restartMirror()">Take the mirror again</button></div>`;}}
+function showResult(){state.screen='result';render();}
+function startMirror(){initScores();state.screen='question';state.current=0;state.answers=[];trackEvent('mirror_started');render();}
+function restartMirror(){state={screen:'intro',current:0,answers:[],archScores:{},capScores:{}};render();}
+render();
+</script>
+</body>
+</html>
+```
+
+Kopioi kaikki yllä oleva, liitä GitHubin index.html tiedostoon ja klikkaa **Commit changes**. Kerro kun on tehty — siirrytään sitten Verceliin.
